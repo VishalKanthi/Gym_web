@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON CORE | Elite Fitness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon: #ccff00; --dark: #0a0a0a; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--dark); color: #fff; overflow-x: hidden; scroll-behavior: smooth; }
+        h1, h2, h3, .bold-font { font-family: 'Archivo Black', sans-serif; text-transform: uppercase; }
+        
+        .neon-text { color: var(--neon); text-shadow: 0 0 15px rgba(204, 255, 0, 0.4); }
+        .neon-border { border-color: var(--neon); box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+        .neon-bg { background-color: var(--neon); box-shadow: 0 0 25px rgba(204, 255, 0, 0.4); }
+        
+        .reveal { opacity: 0; transform: translateY(40px) scale(0.98); transition: all 1s cubic-bezier(0.2, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0) scale(1); }
+        
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
+        
+        /* Industrial Hover Effect */
+        .plan-card { transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1); }
+        .plan-card:hover { transform: translateY(-12px) scale(1.02); border-color: var(--neon); box-shadow: 0 20px 40px rgba(204, 255, 0, 0.15); z-index: 10; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .floating { animation: float 6s ease-in-out infinite; }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-content { display: flex; width: max-content; animation: marquee 20s linear infinite; }
+
+        @keyframes slideInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon); }
+        
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--neon); z-index: 9999; width: 0%; transition: width 0.15s ease-out; box-shadow: 0 0 15px var(--neon); }
+    </style>
+</head>
+<body class="antialiased">
+    <div id="scroll-progress"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass py-6 px-6 md:px-16 flex justify-between items-center">
+        <div class="text-2xl font-black tracking-tighter flex items-center gap-2 italic">
+            IRON<span class="neon-text">CORE</span>
+        </div>
+        <div class="hidden md:flex gap-8 text-[11px] font-black uppercase tracking-[0.2em]">
+            <a href="#home" class="hover:neon-text transition">Power</a>
+            <a href="#classes" class="hover:neon-text transition">Programs</a>
+            <a href="#about" class="hover:neon-text transition">Legacy</a>
+            <a href="#membership" class="hover:neon-text transition">Join</a>
+        </div>
+        <button onclick="toggleModal()" class="neon-bg text-black px-8 py-2 rounded-sm font-black text-xs uppercase hover:bg-white transition">
+            Start Training
+        </button>
+    </nav>
+
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div id="parallax-text" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20vw] font-black text-white/[0.02] whitespace-nowrap select-none transition-transform duration-75 ease-out">
+            NO LIMITS • NO EXCUSES
+        </div>
+
+        <div class="relative z-10 px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-12 h-[2px] neon-bg"></div>
+                    <span class="neon-text font-black text-xs uppercase tracking-widest">Est. 2026</span>
+                </div>
+                <h1 class="text-7xl md:text-9xl leading-[0.9] mb-8 italic">STRENGTH <br> IS <span class="neon-text">EARNED.</span></h1>
+                <p class="text-gray-400 text-lg mb-10 max-w-md border-l-4 border-zinc-800 pl-6 font-medium">
+                    Stop looking for shortcuts. Join the most advanced strength facility in the city. Professional coaching, industrial equipment.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="neon-bg text-black px-10 py-5 font-black uppercase italic hover:bg-white transition">Get 3 Days Free</button>
+                    <button class="border border-white/20 px-10 py-5 font-black uppercase italic hover:border-white transition flex items-center gap-3">
+                        Watch Trailer <i data-lucide="play-circle"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="relative reveal delay-300 floating group">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop" 
+                     class="grayscale group-hover:grayscale-0 transition duration-1000 rounded-sm shadow-[0_0_40px_rgba(204,255,0,0.1)] border-b-8 border-r-8 neon-border">
+            </div>
+        </div>
+    </section>
+
+    <div class="bg-zinc-900 py-10 rotate-[-1deg] w-[110%] -ml-[5%] border-y border-white/5 overflow-hidden shadow-2xl group">
+        <div class="marquee-content font-black text-2xl md:text-4xl italic whitespace-nowrap gap-20 group-hover:[animation-play-state:paused] transition-all">
+            <span>24/7 ACCESS</span>
+            <span class="text-zinc-700 italic font-outline">BODYBUILDING</span>
+            <span class="neon-text">POWERLIFTING</span>
+            <span>CARDIO ZONE</span>
+            <span class="text-zinc-700 italic font-outline">HIIT TRAINING</span>
+            <span>24/7 ACCESS</span>
+            <span class="text-zinc-700 italic font-outline">BODYBUILDING</span>
+            <span class="neon-text">POWERLIFTING</span>
+            <span>CARDIO ZONE</span>
+            <span class="text-zinc-700 italic font-outline">HIIT TRAINING</span>
+        </div>
+    </div>
+
+    <section id="classes" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 reveal">
+            <h2 class="text-6xl italic leading-none">ELITE <br><span class="neon-text">PROGRAMS</span></h2>
+            <p class="text-gray-500 max-w-xs font-bold uppercase text-xs tracking-tighter">Choose your discipline. Master your craft. We offer specialized tracks for every goal.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="reveal glass p-2 rounded-sm group relative overflow-hidden">
+                <div class="h-[450px] overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600" class="w-full h-full object-cover grayscale group-hover:scale-110 group-hover:grayscale-0 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <h4 class="text-3xl font-black italic mb-2">POWER LIFT</h4>
+                        <p class="text-neon neon-text font-bold text-xs uppercase tracking-widest">Strength & Force</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal delay-150 glass p-2 rounded-sm group relative overflow-hidden">
+                <div class="h-[450px] overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:scale-110 group-hover:grayscale-0 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <h4 class="text-3xl font-black italic mb-2">BOXING CORE</h4>
+                        <p class="text-neon neon-text font-bold text-xs uppercase tracking-widest">Endurance & Speed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal delay-300 glass p-2 rounded-sm group relative overflow-hidden">
+                <div class="h-[450px] overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=600" class="w-full h-full object-cover grayscale group-hover:scale-110 group-hover:grayscale-0 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                    <div class="absolute bottom-8 left-8">
+                        <h4 class="text-3xl font-black italic mb-2">CALISTHENICS</h4>
+                        <p class="text-neon neon-text font-bold text-xs uppercase tracking-widest">Mobility & Control</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="membership" class="py-32 px-6 bg-white text-black">
+        <div class="max-w-7xl mx-auto text-center mb-20 reveal">
+            <h2 class="text-6xl italic">MEMBERSHIP <span class="text-zinc-300 italic">TIERS</span></h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="reveal plan-card border-2 border-zinc-200 p-10 rounded-sm flex flex-col items-center">
+                <h4 class="text-xl font-black italic mb-4">BASIC</h4>
+                <div class="text-6xl font-black mb-8 italic">$29<span class="text-sm font-bold">/mo</span></div>
+                <ul class="space-y-4 mb-12 text-sm font-bold text-zinc-500 uppercase tracking-widest text-center">
+                    <li>24/7 Access</li>
+                    <li>Standard Equipment</li>
+                    <li>Locker Room</li>
+                </ul>
+                <button class="w-full border-2 border-black py-4 font-black uppercase hover:bg-black hover:text-white transition">Join Basic</button>
+            </div>
+            <div class="reveal delay-150 plan-card border-4 border-black p-10 rounded-sm flex flex-col items-center relative scale-105 bg-zinc-50">
+                <div class="absolute -top-4 bg-black text-white text-[10px] px-4 py-1 font-black uppercase">Most Popular</div>
+                <h4 class="text-xl font-black italic mb-4">PRO</h4>
+                <div class="text-6xl font-black mb-8 italic">$59<span class="text-sm font-bold">/mo</span></div>
+                <ul class="space-y-4 mb-12 text-sm font-bold uppercase tracking-widest text-center">
+                    <li>All Basic Features</li>
+                    <li class="text-red-500">Free Coaching Sessions</li>
+                    <li>Sauna & Recovery</li>
+                    <li>Guest Passes</li>
+                </ul>
+                <button class="w-full bg-black text-white py-4 font-black uppercase hover:bg-zinc-800 transition">Join Pro</button>
+            </div>
+            <div class="reveal delay-300 plan-card border-2 border-zinc-200 p-10 rounded-sm flex flex-col items-center">
+                <h4 class="text-xl font-black italic mb-4">ULTIMATE</h4>
+                <div class="text-6xl font-black mb-8 italic">$99<span class="text-sm font-bold">/mo</span></div>
+                <ul class="space-y-4 mb-12 text-sm font-bold text-zinc-500 uppercase tracking-widest text-center">
+                    <li>Private Training</li>
+                    <li>Custom Nutrition</li>
+                    <li>VIP Recovery Lounge</li>
+                    <li>Global Access</li>
+                </ul>
+                <button class="w-full border-2 border-black py-4 font-black uppercase hover:bg-black hover:text-white transition">Join Ultimate</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-4xl font-black italic">IRON<span class="neon-text">CORE</span></div>
+            <div class="flex gap-8 text-xs font-bold text-gray-500 uppercase tracking-[0.3em]">
+                <a href="#" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Terms</a>
+                <a href="#" class="hover:text-white transition">Careers</a>
+            </div>
+            <p class="text-gray-600 text-xs font-bold uppercase tracking-widest">&copy; 2026 IRON CORE. UNLEASH THE BEAST.</p>
+        </div>
+    </footer>
+
+    <div id="modalOverlay" class="fixed inset-0 bg-black/90 backdrop-blur-xl z-[60] hidden items-center justify-center p-6">
+        <div class="relative w-full max-w-xl glass p-12 border-t-4 neon-border rounded-sm">
+            <button onclick="toggleModal()" class="absolute top-6 right-6 hover:text-neon transition"><i data-lucide="x"></i></button>
+            <h2 class="text-4xl italic mb-4">BEGIN YOUR <span class="neon-text">JOURNEY</span></h2>
+            <p class="text-gray-500 mb-8 font-bold uppercase text-xs">Fill out the details and get a call from our head trainer.</p>
+            <form id="contactForm" class="space-y-6">
+                <input type="text" placeholder="Full Name" required class="w-full bg-white/5 border border-white/10 p-4 font-bold outline-none focus:neon-border transition text-sm italic">
+                <input type="email" placeholder="Email" required class="w-full bg-white/5 border border-white/10 p-4 font-bold outline-none focus:neon-border transition text-sm italic">
+                <select class="w-full bg-white/5 border border-white/10 p-4 font-bold outline-none focus:neon-border transition text-sm italic">
+                    <option class="bg-black">Weight Loss</option>
+                    <option class="bg-black">Muscle Gain</option>
+                    <option class="bg-black">Powerlifting</option>
+                </select>
+                <button class="w-full neon-bg text-black py-5 font-black uppercase hover:bg-white transition">Claim My Spot</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Reveal Animation with smoother threshold
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Scroll Progress Bar & Parallax
+        const scrollProgress = document.getElementById('scroll-progress');
+        const parallaxText = document.getElementById('parallax-text');
+        
+        window.addEventListener('scroll', () => {
+            // Scroll Progress
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            scrollProgress.style.width = scrolled + '%';
+            
+            // Parallax Text
+            if(parallaxText) {
+                parallaxText.style.transform = `translate(-50%, calc(-50% + ${winScroll * 0.4}px))`;
+            }
+        });
+
+        // Modal Logic with animation
+        function toggleModal() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.toggle('hidden');
+            overlay.classList.toggle('flex');
+            
+            if(!overlay.classList.contains('hidden')) {
+                const glass = overlay.querySelector('.glass');
+                glass.style.animation = 'none';
+                glass.offsetHeight; /* trigger reflow */
+                glass.style.animation = 'slideInUp 0.6s cubic-bezier(0.2, 1, 0.3, 1) forwards';
+            }
+        }
+
+        // Form Submit
+        document.getElementById('contactForm').onsubmit = (e) => {
+            e.preventDefault();
+            alert("Application Received! Prepare for the grind.");
+            toggleModal();
+        }
+    </script>
+</body>
+</html>
